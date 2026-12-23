@@ -82,8 +82,6 @@ myvenv\Scripts\python.exe manage.py telegram_setup --test
 
 - [ ] **이 서버 → Pi-hole(192.168.0.39) 연결 안 됨** (2026-11-08 확인): DNS 를 바꿔서 급하지는 않음. 다른 기기에서는 접속되는데 이 서버에서만 ping/53/80/22 모두 응답 없음, ARP 는 정상. 파이 쪽 방화벽/fail2ban 이 0.24 를 차단했을 가능성 → 파이에서 `iptables -S`, `nft list ruleset`, `fail2ban-client status`, `ip route` 확인 필요
 - [ ] 공유기에서 Pi-hole(MAC `B8:27:EB:61:42:A3`)도 192.168.0.39 로 DHCP 고정 할당
-- [ ] (선택) 상태 감시에 Pi-hole DNS 응답 확인 추가 (Uptime Kuma 가 같은 파이에 있어 파이 장애는 스스로 알릴 수 없음)
-- [ ] (선택) 예전 주소 `django.pennatic.info` → `blog.pennatic.info` 리다이렉트 (Cloudflare 레코드 + NPM 설정)
 - [ ] 구글/네이버에 `sitemap.xml` 제출, 네이버에 RSS(`/feed/`) 제출했는지 확인 (소유확인은 완료)
 - [ ] (선택) 글에서 빠진 업로드 사진 정리 도구
 - [ ] `postgres` DB 에 남은 옛 블로그 테이블 13개 정리: postgres 슈퍼유저 비밀번호를 찾으면 진행 (사용자가 보류 결정)
