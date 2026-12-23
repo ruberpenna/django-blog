@@ -34,6 +34,7 @@
                 }
             } catch (e) {}
         </script>
+        <link rel="alternate" type="application/rss+xml" title="Pennatic Blog" href="{% url 'feed' %}">
         <link rel="icon" href="{% static 'favicon.ico' %}?v=2">
         <link rel="apple-touch-icon" href="{% static 'apple-touch-icon.png' %}">
     </head>
@@ -134,7 +135,7 @@
         </div>
 
         <footer class="site-footer">
-            <div class="wrap">&copy; Pennatic Blog</div>
+            <div class="wrap">&copy; Pennatic Blog &middot; <a href="{% url 'feed' %}">RSS</a></div>
         </footer>
         <!-- 공통 확인 창: form에 data-confirm 속성이 있으면 제출 전에 확인 -->
         <dialog id="confirm_dialog" class="confirm-dialog">

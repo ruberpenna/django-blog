@@ -683,3 +683,46 @@ class ThumbnailTests(TestCase):
             # 없는 파일, media 밖, 외부 주소는 원래 주소 그대로
             for url in ['/media/none.jpg', '/media/../manage.py', 'https://example.com/a.jpg']:
                 self.assertEqual(self.post(f'<img src="{url}">').list_thumbnail()['url'], url)
+
+
+# RSS 피드: 공개 글만, 최신순, 절대 주소
+class FeedTests(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user('tester', password='test-pass-123')
+
+    def post(self, title, days=1, **extra):
+        data = {'text': '<p>본문</p>', 'ctg': '기타', 'published_date': timezone.now() - timedelta(days=days)}
+        data.update(extra)
+        return Post.objects.create(author=self.user, title=title, **data)
+
+    def items(self):
+        from xml.etree import ElementTree
+        res = self.client.get('/feed/')
+        self.assertEqual(res.status_code, 200)
+        self.assertIn('application/rss+xml', res['Content-Type'])
+        return ElementTree.fromstring(res.content).findall('./channel/item')
+
+    def test_public_posts_only(self):
+        self.post('예전 글', days=3)
+        self.post('최근 글', days=1)
+        self.post('비밀 글', is_private=True)
+        self.post('승인 대기 글', published_date=None)
+        self.post('예약 글', days=-1)
+        expected = ['최근 글', '예전 글']
+        self.assertEqual([i.findtext('title') for i in self.items()], expected)
+        self.client.force_login(self.user)
+        self.assertEqual([i.findtext('title') for i in self.items()], expected)
+
+    def test_item_content(self):
+        post = self.post('A & B', text='<p><img src="/media/a.jpg"></p><p>1 &lt; 2</p>', ctg='메모')
+        self.post('영상', days=2, text='<iframe src="//www.youtube.com/embed/R-vRWwaZTiU"></iframe>')
+        photo, video = self.items()
+        self.assertEqual(photo.findtext('title'), 'A & B')
+        self.assertEqual(photo.findtext('link'), f'http://testserver{post.get_absolute_url()}')
+        self.assertEqual(photo.findtext('category'), '메모')
+        self.assertIn('src="http://testserver/media/a.jpg"', photo.findtext('description'))
+        self.assertIn('1 &lt; 2', photo.findtext('description'))
+        self.assertIn('src="https://i.ytimg.com/vi/R-vRWwaZTiU/', video.findtext('description'))
+
+    def test_linked_from_page(self):
+        self.assertContains(self.client.get('/'), 'type="application/rss+xml"')

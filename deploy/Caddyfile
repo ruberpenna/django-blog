@@ -30,6 +30,9 @@ http://:8123 {
 		reverse_proxy 127.0.0.1:8000 {
 			# Waitress 는 X-Forwarded-For 를 지우므로 실제 방문자 IP를 별도 헤더로 전달 (댓글 작성 횟수 제한용)
 			header_up X-Real-IP {client_ip}
+			# Cloudflare SSL 모드가 Flexible 이라 NPM 까지 http 로 들어옴. 방문자는 항상 https 로 접속하므로
+			# (Cloudflare 가 http 를 https 로 돌림) https 로 알려야 sitemap/RSS/canonical 주소가 맞음
+			header_up X-Forwarded-Proto https
 		}
 	}
 }
