@@ -60,6 +60,11 @@ class DraftVisibilityTests(TestCase):
         self.assertContains(res, reverse('post_detail', kwargs={'pk': self.published.pk}))
         self.assertNotContains(res, reverse('post_detail', kwargs={'pk': self.draft.pk}))
 
+    def test_search_engine_verification(self):
+        res = self.client.get('/googleba2211aaa30cb51b.html')
+        self.assertEqual(res.content.decode(), 'google-site-verification: googleba2211aaa30cb51b.html')
+        self.assertContains(self.client.get('/'), '<meta name="naver-site-verification"')
+
 
 # 새 댓글 텔레그램 알림
 class CommentNotifyTests(TestCase):

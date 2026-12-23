@@ -18,7 +18,7 @@ from django.contrib.sitemaps.views import sitemap
 from django.urls import path, include
 from blog.feeds import PostFeed
 from blog.sitemaps import PostSitemap, StaticSitemap
-from blog.views import robots_txt
+from blog.views import google_verification, robots_txt
 
 sitemaps = {'static': StaticSitemap, 'posts': PostSitemap}
 
@@ -27,5 +27,6 @@ urlpatterns = [
     path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='sitemap'),
     path('feed/', PostFeed(), name='feed'),
     path('robots.txt', robots_txt, name='robots_txt'),
+    path('googleba2211aaa30cb51b.html', google_verification, name='google_verification'),
     path('', include('blog.urls')),
 ]

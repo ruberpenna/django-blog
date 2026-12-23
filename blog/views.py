@@ -254,3 +254,8 @@ def robots_txt(request):
         'Sitemap: ' + request.build_absolute_uri('/sitemap.xml'),
     ]
     return HttpResponse('\n'.join(lines) + '\n', content_type='text/plain')
+
+
+# 구글 서치 콘솔 소유확인 파일 (지우면 소유확인이 풀리므로 계속 둘 것)
+def google_verification(request):
+    return HttpResponse('google-site-verification: googleba2211aaa30cb51b.html', content_type='text/html')

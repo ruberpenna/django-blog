@@ -5,6 +5,8 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{% block title %}Pennatic Blog{% endblock %}</title>
+        <!-- 네이버 서치어드바이저 소유확인 (지우면 소유확인이 풀림) -->
+        <meta name="naver-site-verification" content="020de847cf8de36c11ef91ea3d19d6f0b1bd7e0a">
         <!-- 검색엔진 / 공유 미리보기 (값은 뷰의 meta 로 덮어씀) -->
         {% with site_url=request.scheme|add:'://'|add:request.get_host %}
         <meta name="description" content="{{ meta.description|default:'개발하며 정리한 글, 소스, 백업 기록을 모아 둔 Pennatic 블로그' }}">
